@@ -1,0 +1,78 @@
+# === BUILD ===
+target/
+build/
+*.jar
+*.war
+*.ear
+!.mvn/wrapper/maven-wrapper.jar
+
+# === MAVEN ===
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# === IDE ===
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# NetBeans
+nbproject/
+nbbuild/
+dist/
+nbdist/
+
+# === CLAUDE CODE ===
+.claude/
+settings.local.json
+
+# === ENVIRONNEMENT ===
+.env
+.env.local
+.env.*.local
+*.env
+application-dev.yml
+application-local.yml
+application-local.properties
+
+# === LOGS ===
+*.log
+logs/
+app-startup.log
+
+# === OS ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# === TEMP ===
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# === TEST ===
+/coverage/
+*.lcov
+
+# === DOCUMENTATION INTERNE ===
+AUDIT_RAPPORT.md
+DEPLOYMENT_GUIDE.md

@@ -1,0 +1,57 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: false
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: false
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      timeout: 1000
+
+  mail:
+    host: localhost
+    port: 25
+    username: test
+    password: test
+
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    secret: dGVzdC1zZWNyZXQta2V5LWZvci10ZXN0aW5nLW9ubHktdGhpcy1pcy1sb25nLWVub3VnaC1mb3ItaHMyNTY=
+    access-token-expiration: 900000
+    refresh-token-expiration: 604800000
+
+  cors:
+    allowed-origins: http://localhost:4200
+
+  sms:
+    provider: mock
+    api-key: test-key
+    username: test
+    sender-id: Test
+
+logging:
+  level:
+    root: WARN
+    com.mediqueue: INFO
+    org.springframework: WARN
+    org.hibernate: WARN
