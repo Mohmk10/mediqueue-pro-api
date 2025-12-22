@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: mediqueue-pro-api
+    runtime: java
+    plan: free
+    buildCommand: ./mvnw clean package -DskipTests
+    startCommand: java -jar -Dspring.profiles.active=prod -Dserver.port=$PORT target/*.jar
+    healthCheckPath: /api/v1/actuator/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: REDIS_SSL_ENABLED
+        value: true
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ACCESS_EXPIRATION
+        value: 900000
+      - key: JWT_REFRESH_EXPIRATION
+        value: 604800000
+      - key: MAIL_HOST
+        value: smtp.resend.com
+      - key: MAIL_PORT
+        value: 587
+      - key: MAIL_USERNAME
+        value: resend
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: SMS_PROVIDER
+        value: africastalking
+      - key: SMS_API_KEY
+        sync: false
+      - key: SMS_USERNAME
+        value: sandbox
+      - key: SMS_SENDER_ID
+        value: MediQueue
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://mediqueue-pro.vercel.app,http://localhost:4200
+      - key: NOTIFICATION_EMAIL_FROM
+        value: noreply@mediqueue.pro
+      - key: NOTIFICATION_EMAIL_FROM_NAME
+        value: MediQueue Pro
+      - key: SWAGGER_ENABLED
+        value: false
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod

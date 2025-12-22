@@ -4,24 +4,10 @@
 [![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk)](https://openjdk.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?style=for-the-badge&logo=postgresql)](https://www.postgresql.org/)
 [![Redis](https://img.shields.io/badge/Redis-Upstash-red?style=for-the-badge&logo=redis)](https://upstash.com/)
+[![Render](https://img.shields.io/badge/Render-Deploy-46E3B7?style=for-the-badge&logo=render)](https://render.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
 > Plateforme moderne de gestion de rendez-vous médicaux avec file d'attente virtuelle en temps réel et prédiction des no-shows par Machine Learning.
-
----
-
-## 📋 Table des matières
-
-- [✨ Fonctionnalités](#-fonctionnalités)
-- [🏗️ Architecture](#️-architecture)
-- [🛠️ Stack Technique](#️-stack-technique)
-- [📦 Modules](#-modules)
-- [🚀 Installation](#-installation)
-- [⚙️ Configuration](#️-configuration)
-- [📡 API Endpoints](#-api-endpoints)
-- [🧪 Tests](#-tests)
-- [🚢 Déploiement](#-déploiement)
-- [📄 License](#-license)
 
 ---
 
@@ -76,7 +62,7 @@
 ┌─────────────────────────▼───────────────────────────────────────┐
 │                         BACKEND                                  │
 │                  Spring Boot 3.4.1 + Java 21                     │
-│              mediqueue-pro-api (Railway)                         │
+│              mediqueue-pro-api (Render)                          │
 │                                                                  │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐           │
 │  │ REST API     │  │  WebSocket   │  │  Schedulers  │           │
@@ -108,28 +94,26 @@
 | **SMS** | AfricasTalking |
 | **Documentation** | OpenAPI 3 / Swagger |
 | **Tests** | JUnit 5, Mockito, AssertJ |
-| **CI/CD** | GitHub Actions, Railway |
+| **Déploiement** | Render.com |
 
 ---
 
 ## 📦 Modules
 
-| Module | Description | Fichiers |
-|--------|-------------|----------|
-| **common** | Configuration, exceptions, utilitaires | 33 |
-| **security** | Authentification JWT, rôles | 17 |
-| **user** | Patients, médecins, secrétaires | 18 |
-| **clinic** | Gestion des cabinets | 8 |
-| **schedule** | Horaires, congés, créneaux | 17 |
-| **appointment** | CRUD rendez-vous | 13 |
-| **queue** | File d'attente temps réel | 10 |
-| **reminder** | Rappels multi-canal | 12 |
-| **preconsultation** | Formulaires symptômes | 11 |
-| **noshow** | Prédiction ML absences | 9 |
-| **waitlist** | Liste d'attente automatique | 7 |
-| **analytics** | Dashboard, métriques | 7 |
-
-**Total : 162 fichiers Java**
+| Module | Description |
+|--------|-------------|
+| **common** | Configuration, exceptions, utilitaires |
+| **security** | Authentification JWT, rôles |
+| **user** | Patients, médecins, secrétaires |
+| **clinic** | Gestion des cabinets |
+| **schedule** | Horaires, congés, créneaux |
+| **appointment** | CRUD rendez-vous |
+| **queue** | File d'attente temps réel |
+| **reminder** | Rappels multi-canal |
+| **preconsultation** | Formulaires symptômes |
+| **noshow** | Prédiction ML absences |
+| **waitlist** | Liste d'attente automatique |
+| **analytics** | Dashboard, métriques |
 
 ---
 
@@ -139,8 +123,6 @@
 
 - Java 21+
 - Maven 3.9+
-- PostgreSQL 16+ (ou compte Neon.tech)
-- Redis (ou compte Upstash)
 
 ### Cloner le projet
 
@@ -166,9 +148,7 @@ L'API sera disponible sur **http://localhost:8080**
 
 ---
 
-## ⚙️ Configuration
-
-### Variables d'environnement
+## ⚙️ Variables d'environnement
 
 | Variable | Description | Requis |
 |----------|-------------|--------|
@@ -179,12 +159,6 @@ L'API sera disponible sur **http://localhost:8080**
 | `JWT_SECRET` | Clé secrète JWT (base64) | ✅ |
 | `MAIL_PASSWORD` | API Key Resend | ⚠️ |
 | `SMS_API_KEY` | API Key AfricasTalking | ⚠️ |
-
-### Générer JWT_SECRET
-
-```bash
-openssl rand -base64 64
-```
 
 ---
 
@@ -205,8 +179,6 @@ openssl rand -base64 64
 | GET | `/api/v1/appointments` | Liste des RDV |
 | POST | `/api/v1/appointments` | Créer un RDV |
 | GET | `/api/v1/appointments/{id}` | Détails RDV |
-| PUT | `/api/v1/appointments/{id}` | Modifier RDV |
-| DELETE | `/api/v1/appointments/{id}` | Annuler RDV |
 
 ### File d'attente
 
@@ -216,44 +188,27 @@ openssl rand -base64 64
 | GET | `/api/v1/queue/state/{doctorId}` | État file |
 | WS | `/ws/queue` | WebSocket temps réel |
 
-📚 **Documentation complète** : http://localhost:8080/swagger-ui.html
+📚 **Documentation API** : `/swagger-ui.html`
 
 ---
 
 ## 🧪 Tests
 
 ```bash
-# Lancer tous les tests
 ./mvnw test
-
-# Avec couverture
-./mvnw test jacoco:report
-
-# Rapport: target/site/jacoco/index.html
 ```
 
-**Couverture actuelle** : 443 tests ✅
+**443 tests** ✅
 
 ---
 
-## 🚢 Déploiement
+## 🚢 Déploiement sur Render
 
-### Railway (Recommandé)
-
-1. Connecter le repo GitHub à Railway
-2. Configurer les variables d'environnement
-3. Railway détecte automatiquement `railway.json`
-4. Déploiement automatique à chaque push
-
-### Docker
-
-```bash
-# Build
-docker build -t mediqueue-pro-api .
-
-# Run
-docker run -p 8080:8080 --env-file .env mediqueue-pro-api
-```
+1. Fork/clone ce repo
+2. Créer un compte sur [Render.com](https://render.com)
+3. New > Web Service > Connect GitHub repo
+4. Configurer les variables d'environnement
+5. Deploy
 
 ---
 
@@ -261,19 +216,10 @@ docker run -p 8080:8080 --env-file .env mediqueue-pro-api
 
 **Mohamed Makan Kouyaté**
 
-- 🎓 Projet de mémoire de fin d'études
-- 📧 [Contact](mailto:mohmk@email.com)
-- 🔗 [LinkedIn](https://linkedin.com/in/mohmk)
+[![GitHub](https://img.shields.io/badge/GitHub-Mohmk10-black?style=flat-square&logo=github)](https://github.com/Mohmk10)
 
 ---
 
 ## 📄 License
 
-Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
-
----
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Made%20with-☕%20Java-orange?style=for-the-badge" alt="Made with Java">
-  <img src="https://img.shields.io/badge/Built%20with-❤️%20Spring-green?style=for-the-badge" alt="Built with Spring">
-</p>
+MIT License - voir [LICENSE](LICENSE)

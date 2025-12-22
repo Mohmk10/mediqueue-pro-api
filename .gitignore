@@ -8,7 +8,6 @@ build/
 
 # === MAVEN ===
 .mvn/timing.properties
-.mvn/wrapper/maven-wrapper.jar
 
 # === IDE ===
 # IntelliJ IDEA
