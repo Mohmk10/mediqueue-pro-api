@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 @Slf4j
 @RestController
@@ -27,22 +29,28 @@ public class SeedController {
             ClassPathResource resource = new ClassPathResource("db/seed/V999__seed_test_users.sql");
             String sql = StreamUtils.copyToString(resource.getInputStream(), StandardCharsets.UTF_8);
 
-            String[] statements = sql.split(";");
+            // Remove SQL comments line by line
+            String cleanedSql = Arrays.stream(sql.split("\n"))
+                    .filter(line -> !line.trim().startsWith("--"))
+                    .collect(Collectors.joining("\n"));
+
+            String[] statements = cleanedSql.split(";");
             int executed = 0;
 
             for (String statement : statements) {
                 String trimmed = statement.trim();
-                if (!trimmed.isEmpty() && !trimmed.startsWith("--")) {
+                if (!trimmed.isEmpty()) {
                     try {
                         jdbcTemplate.execute(trimmed);
                         executed++;
+                        log.info("Executed: {}", trimmed.substring(0, Math.min(50, trimmed.length())));
                     } catch (Exception e) {
                         log.warn("Statement skipped: {}", e.getMessage());
                     }
                 }
             }
 
-            String message = "Seed completed: " + executed + " statements executed. Test accounts created: admin@mediqueue.com, doctor@mediqueue.com, patient@mediqueue.com, secretary@mediqueue.com (password: Test123!)";
+            String message = "Seed completed: " + executed + " statements executed. Test accounts: admin@mediqueue.com, doctor@mediqueue.com, patient@mediqueue.com, secretary@mediqueue.com (password: Test123!)";
             log.info(message);
 
             return ResponseEntity.ok(ApiResponse.success(message));
