@@ -1,0 +1,41 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Build
+target/
+build/
+
+# Claude
+.claude/
+settings.local.json
+
+# Env
+.env
+.env.*
+*.env
+
+# Logs
+*.log
+logs/
+
+# Docs
+*.md
+!README.md
+
+# Tests (déjà skip dans le build)
+src/test/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.tmp
+*.swp
+*~

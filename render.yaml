@@ -1,12 +1,16 @@
 services:
   - type: web
     name: mediqueue-pro-api
-    runtime: java
+    runtime: docker
     plan: free
-    buildCommand: ./mvnw clean package -DskipTests
-    startCommand: java -jar -Dspring.profiles.active=prod -Dserver.port=$PORT target/*.jar
-    healthCheckPath: /api/v1/actuator/health
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
     envVars:
+      - key: PORT
+        value: 8080
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
       - key: DATABASE_URL
         sync: false
       - key: DATABASE_USERNAME
@@ -47,5 +51,3 @@ services:
         value: MediQueue Pro
       - key: SWAGGER_ENABLED
         value: false
-      - key: SPRING_PROFILES_ACTIVE
-        value: prod
